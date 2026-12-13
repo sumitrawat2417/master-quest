@@ -1,0 +1,26 @@
+# Private curriculum & planning docs (never push to GitHub)
+docs/
+
+# Dependencies & build output
+node_modules/
+dist/
+dist-ssr/
+.vite/
+
+# Logs & caches
+*.log
+npm-debug.log*
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Environment & local files
+.env
+.env.*
+*.local
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+!.vscode/extensions.json
