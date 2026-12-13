@@ -58,3 +58,17 @@ pre,
 .mq-btn-3d:active:not(:disabled) {
   transform: translateY(3px);
 }
+
+@media print {
+  aside,
+  header,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+}
