@@ -48,7 +48,7 @@ export function AppShell({ children }: AppShellProps) {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
-        navigate('/armory');
+        navigate('/armory?focus=search');
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -169,7 +169,7 @@ export function AppShell({ children }: AppShellProps) {
 
               <button
                 type="button"
-                onClick={() => navigate('/armory')}
+                onClick={() => navigate('/armory?focus=search')}
                 className="hidden sm:inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl border-2 border-[var(--mq-border)] bg-[var(--mq-surface-muted)]/70 hover:border-[var(--mq-border-strong)] text-xs font-bold text-[var(--mq-text-muted)] transition-colors cursor-pointer"
               >
                 <QuestIcon name="Search" className="w-4 h-4" />

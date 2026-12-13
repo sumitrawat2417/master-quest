@@ -75,7 +75,7 @@ export function WorldSection({
       </div>
 
       {/* Winding Quest Trail */}
-      <div className="flex flex-col items-center gap-7 py-2">
+      <div className="flex flex-col items-center gap-7 py-2 overflow-x-hidden">
         {worldDays.map((day) => {
           const offset = PATH_OFFSETS[trailIndex % PATH_OFFSETS.length];
           trailIndex += 1;

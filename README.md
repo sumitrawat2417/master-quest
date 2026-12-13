@@ -46,7 +46,10 @@ npm run dev
 # Run tests
 npm test
 
-# Build production bundle
+# Validate curriculum parser
+npm run test:parser
+
+# Type-check & build production PWA bundle
 npm run build
 ```
 
@@ -55,8 +58,8 @@ npm run build
 ## Project Roadmap
 
 - [x] **Part 0:** Repository setup, `.gitignore`, and project README
-- [ ] **Part 1:** Vite + TypeScript + Tailwind + PWA setup & curriculum data pipeline
-- [ ] **Part 2:** Core game engine (XP, ranks, streaks, 4-state question flow, spaced repetition)
-- [ ] **Part 3:** Duolingo-inspired Quest Map, Daily Lesson Workspace & Project Arena
-- [ ] **Part 4:** Knowledge Armory (`Ctrl+K`), Weekend Review, Trophy Room & Certificate Generator
-- [ ] **Part 5:** Responsive desktop/mobile polish & verification
+- [x] **Part 1:** Vite + TypeScript + Tailwind + PWA setup & curriculum data pipeline
+- [x] **Part 2:** Core game engine (XP, ranks, streaks, 4-state question flow, spaced repetition)
+- [x] **Part 3:** Duolingo-inspired Quest Map, Daily Lesson Workspace & Boss Project Arena
+- [x] **Part 4:** Knowledge Armory (`Ctrl+K`), Weekend Review, Trophy Room, Certificate Generator & Settings Backup
+- [x] **Part 5:** Route code-splitting, responsive desktop/mobile polish & final verification

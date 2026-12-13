@@ -54,11 +54,13 @@ export function QuestionCard({
 
   const handleSolvedSolo = () => {
     onComplete(question, 'solo');
+    setExpandedWhenDone(true);
     setLocalState('COMPLETED');
   };
 
   const handleSolvedWithHelp = () => {
     onComplete(question, 'with_help');
+    setExpandedWhenDone(true);
     setLocalState('COMPLETED');
   };
 

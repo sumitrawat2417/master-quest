@@ -1,13 +1,22 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { armoryData } from '../data';
 import { MarkdownRenderer } from '../components/common/MarkdownRenderer';
 import { QuestIcon } from '../components/common/QuestIcon';
 
 export function ArmoryPage() {
+  const [searchParams] = useSearchParams();
+  const searchRef = useRef<HTMLInputElement | null>(null);
   const [query, setQuery] = useState('');
   const [selectedId, setSelectedId] = useState<string>(
     armoryData.sections[0]?.id ?? 'python-cheat-sheet'
   );
+
+  useEffect(() => {
+    if (searchParams.get('focus') === 'search') {
+      searchRef.current?.focus();
+    }
+  }, [searchParams]);
 
   const normalizedQuery = query.trim().toLowerCase();
 
@@ -52,6 +61,7 @@ export function ArmoryPage() {
               className="w-4 h-4 text-[var(--mq-text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2"
             />
             <input
+              ref={searchRef}
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}

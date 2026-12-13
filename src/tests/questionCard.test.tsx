@@ -70,5 +70,7 @@ describe('QuestionCard 4-state Self-Check Machine', () => {
     fireEvent.click(screen.getByRole('button', { name: /Keep Trying/i }));
     fireEvent.click(screen.getByRole('button', { name: /I Solved It!/i }));
     expect(onComplete).toHaveBeenCalledWith(q1, 'solo');
+    expect(screen.getByText(/Python Solution/i)).toBeInTheDocument();
+    expect(screen.getByText(/Why It Works/i)).toBeInTheDocument();
   });
 });
