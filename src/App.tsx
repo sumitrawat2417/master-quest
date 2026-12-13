@@ -1,7 +1,9 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AppShell } from './components/layout/AppShell';
+import { LessonPage } from './pages/LessonPage';
 import { MapPage } from './pages/MapPage';
 import { PlaceholderPage } from './pages/PlaceholderPage';
+import { ProjectPage } from './pages/ProjectPage';
 
 export function App() {
   return (
@@ -9,28 +11,8 @@ export function App() {
       <AppShell>
         <Routes>
           <Route path="/" element={<MapPage />} />
-          <Route
-            path="/day/:day"
-            element={
-              <PlaceholderPage
-                title="Daily Lesson Workspace"
-                subtitle="Concept Corner, 15-minute Struggle Timer, 4-state Quest Cards (Python + C), and Day Wrap-Up will be built next once the Main Screen design is approved."
-                icon="Code2"
-                nextPartLabel="Part 3B"
-              />
-            }
-          />
-          <Route
-            path="/project/:id"
-            element={
-              <PlaceholderPage
-                title="Boss Project Arena"
-                subtitle="Interactive mission briefing, requirements checklist, Starter Solution, and Level-Up Challenges will be built next."
-                icon="Shield"
-                nextPartLabel="Part 3B"
-              />
-            }
-          />
+          <Route path="/day/:day" element={<LessonPage />} />
+          <Route path="/project/:id" element={<ProjectPage />} />
           <Route
             path="/armory"
             element={

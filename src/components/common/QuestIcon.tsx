@@ -1,24 +1,38 @@
 import type { LucideIcon } from 'lucide-react';
 import {
+  AlertTriangle,
+  ArrowLeft,
   ArrowLeftRight,
+  ArrowRight,
   Award,
+  Bookmark,
   BookOpen,
   Bug,
   Castle,
   Check,
+  CheckCircle2,
+  ChevronDown,
   ChevronRight,
+  ChevronUp,
+  Clock,
   Code2,
   Compass,
   Crosshair,
   Crown,
+  Eye,
+  EyeOff,
   Flame,
   Gauge,
   Gem,
   Hammer,
+  HelpCircle,
   LifeBuoy,
+  Lightbulb,
   Lock,
   Map,
   Moon,
+  PartyPopper,
+  Pause,
   Play,
   RotateCcw,
   ScrollText,
@@ -28,6 +42,8 @@ import {
   Snowflake,
   Sparkles,
   Sprout,
+  Square,
+  SquareCheck,
   Star,
   Sun,
   Terminal,
@@ -35,29 +51,44 @@ import {
   Trophy,
   Unlock,
   Wand2,
+  X,
   Zap,
 } from 'lucide-react';
 
 const ICON_REGISTRY: Record<string, LucideIcon> = {
+  AlertTriangle,
+  ArrowLeft,
   ArrowLeftRight,
+  ArrowRight,
   Award,
+  Bookmark,
   BookOpen,
   Bug,
   Castle,
   Check,
+  CheckCircle2,
+  ChevronDown,
   ChevronRight,
+  ChevronUp,
+  Clock,
   Code2,
   Compass,
   Crosshair,
   Crown,
+  Eye,
+  EyeOff,
   Flame,
   Gauge,
   Gem,
   Hammer,
+  HelpCircle,
   LifeBuoy,
+  Lightbulb,
   Lock,
   Map,
   Moon,
+  PartyPopper,
+  Pause,
   Play,
   RotateCcw,
   ScrollText,
@@ -67,6 +98,8 @@ const ICON_REGISTRY: Record<string, LucideIcon> = {
   Snowflake,
   Sparkles,
   Sprout,
+  Square,
+  SquareCheck,
   Star,
   Sun,
   Terminal,
@@ -74,6 +107,7 @@ const ICON_REGISTRY: Record<string, LucideIcon> = {
   Trophy,
   Unlock,
   Wand2,
+  X,
   Zap,
 };
 
@@ -89,5 +123,11 @@ export function QuestIcon({
   strokeWidth = 2.25,
 }: QuestIconProps) {
   const IconComponent = ICON_REGISTRY[name] ?? Sparkles;
-  return <IconComponent className={className} strokeWidth={strokeWidth} aria-hidden="true" />;
+  return (
+    <IconComponent
+      className={className}
+      strokeWidth={strokeWidth}
+      aria-hidden="true"
+    />
+  );
 }
