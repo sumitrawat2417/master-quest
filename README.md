@@ -2,6 +2,8 @@
 
 A gamified, desktop-first **40-day computational thinking & programming gym** inspired by Duolingo's playful progression loop.
 
+**Live App:** https://sumitrawat2417.github.io/master-quest/
+
 > **Core Philosophy — "Code Locally, Track Gamified"**
 > Write and run code in your own real-world editor (VS Code, IDLE, terminal, or `gcc`) while Master Quest guides your daily lessons, tracks your streak and XP, reveals progressive hints, and turns 40 days of practice into an interactive adventure.
 
