@@ -1,0 +1,371 @@
+{
+  "projects": [
+    {
+      "id": "P1",
+      "number": 1,
+      "phase": 1,
+      "afterDay": 2,
+      "level": "Tiny",
+      "title": "Mad Libs Story Generator",
+      "estimatedTime": "20 min",
+      "xp": 100,
+      "missionMarkdown": "Ask the player for a few random words (a noun, an adjective, an animal, a place) and weave them into a silly story. Practices: input, f-strings, string joining. It is guaranteed to make you laugh, and that is the point.",
+      "requirements": [
+        "Ask for at least 5 words",
+        "Print a funny 4 to 5 line story using the words",
+        "Bonus: shout the title in CAPITALS using `.upper()`"
+      ],
+      "starterSolutionPython": "print(\"=== MAD LIBS ===\")\nhero = input(\"A person's name: \")\nanimal = input(\"An animal: \")\nadj = input(\"An adjective: \")\nplace = input(\"A place: \")\nfood = input(\"Your favourite food: \")\n\nprint(\"\\n\" + \"THE ADVENTURE OF \" + hero.upper())\nprint(f\"One {adj} morning, {hero} met a talking {animal} in {place}.\")\nprint(f\"'I will lead you to treasure,' said the {animal}.\")\nprint(f\"But first, they shared a giant plate of {food}.\")\nprint(f\"And {hero} lived happily ever after in {place}!\")",
+      "howItWorksMarkdown": "Nothing here is new: five inputs and a few f-strings. Notice how the same variable (`hero`) is reused in many places. Change a single input and the whole story changes.",
+      "levelUpChallengesMarkdown": "Make it pick one of three stories randomly with `random.choice`. Save the story in a file (Day 18).",
+      "levelUpChallenges": [
+        "Make it pick one of three stories randomly with `random.choice`.",
+        "Save the story in a file (Day 18)."
+      ]
+    },
+    {
+      "id": "P2",
+      "number": 2,
+      "phase": 1,
+      "afterDay": 4,
+      "level": "Tiny",
+      "title": "Rock, Paper, Scissors",
+      "estimatedTime": "30 min",
+      "xp": 100,
+      "missionMarkdown": "Play one round against the computer. You type rock, paper or scissors, the computer picks randomly, and the program announces the winner.",
+      "requirements": [
+        "Computer's choice is random",
+        "Handle ties and invalid input",
+        "Show both choices"
+      ],
+      "starterSolutionPython": "import random\n\noptions = [\"rock\", \"paper\", \"scissors\"]\nplayer = input(\"rock, paper or scissors? \").lower()\ncomputer = random.choice(options)\nprint(\"Computer chose:\", computer)\n\nif player not in options:\n    print(\"Invalid choice!\")\nelif player == computer:\n    print(\"It's a tie!\")\nelif (player == \"rock\" and computer == \"scissors\") or \\\n     (player == \"paper\" and computer == \"rock\") or \\\n     (player == \"scissors\" and computer == \"paper\"):\n    print(\"You win!\")\nelse:\n    print(\"Computer wins!\")",
+      "howItWorksMarkdown": "`.lower()` accepts `\"ROCK\"` or `\"Rock\"` too. We handle invalid input and ties first, then list the three winning combinations for the player. Everything else must be a loss. The backslash `\\` continues a long line.",
+      "levelUpChallengesMarkdown": "After Day 6, play best of 5 rounds with a scoreboard. After Day 13, move the winner logic into a function.",
+      "levelUpChallenges": [
+        "After Day 6, play best of 5 rounds with a scoreboard.",
+        "After Day 13, move the winner logic into a function."
+      ]
+    },
+    {
+      "id": "P3",
+      "number": 3,
+      "phase": 1,
+      "afterDay": 6,
+      "level": "Small",
+      "title": "Number Guessing Game",
+      "estimatedTime": "45 min",
+      "xp": 150,
+      "missionMarkdown": "The computer thinks of a secret number between 1 and 100. The player has 7 attempts and gets \"Too high\" or \"Too low\" hints after each guess.",
+      "requirements": [
+        "Random secret number",
+        "Limited attempts, showing how many are left",
+        "Win and lose messages",
+        "Bonus: score based on attempts used"
+      ],
+      "starterSolutionPython": "import random\n\nsecret = random.randint(1, 100)\nmax_tries = 7\nprint(\"I'm thinking of a number between 1 and 100.\")\n\nfor attempt in range(1, max_tries + 1):\n    guess = int(input(f\"Attempt {attempt}/{max_tries}: \"))\n    if guess == secret:\n        print(f\"Correct! You needed {attempt} guesses.\")\n        print(\"Score:\", (max_tries - attempt + 1) * 10)\n        break\n    elif guess < secret:\n        print(\"Too low!\")\n    else:\n        print(\"Too high!\")\nelse:\n    print(\"Out of attempts. The number was\", secret)",
+      "howItWorksMarkdown": "The `else` after a `for` loop runs only if the loop finished without `break`, which here means the player never guessed it. Why only 7 tries? A perfect strategy (always guess the middle) needs at most 7 guesses for 1 to 100. That is binary search, which you will meet on Day 21!",
+      "levelUpChallengesMarkdown": "Let the computer guess YOUR number using binary search. Add difficulty levels (easy 10 tries, hard 5 tries).",
+      "levelUpChallenges": [
+        "Let the computer guess YOUR number using binary search.",
+        "Add difficulty levels (easy 10 tries, hard 5 tries)."
+      ]
+    },
+    {
+      "id": "P4",
+      "number": 4,
+      "phase": 1,
+      "afterDay": 8,
+      "level": "Small",
+      "title": "ATM Machine Simulator",
+      "estimatedTime": "60 min",
+      "xp": 150,
+      "missionMarkdown": "A text ATM with a PIN, a balance and a menu: check balance, deposit, withdraw, exit. Practices loops, conditions and keeping data in variables.",
+      "requirements": [
+        "3 attempts to enter the correct PIN",
+        "Menu repeats until the user chooses Exit",
+        "No withdrawals above the balance, no negative deposits"
+      ],
+      "starterSolutionPython": "pin = \"1234\"\nbalance = 5000\ntries = 0\n\nwhile tries < 3:\n    if input(\"Enter PIN: \") == pin:\n        break\n    tries += 1\n    print(\"Wrong PIN.\")\nelse:\n    print(\"Card blocked!\")\n    raise SystemExit\n\nwhile True:\n    print(\"\\n1. Balance  2. Deposit  3. Withdraw  4. Exit\")\n    choice = input(\"Choose: \")\n    if choice == \"1\":\n        print(\"Balance:\", balance)\n    elif choice == \"2\":\n        amt = int(input(\"Amount to deposit: \"))\n        if amt > 0:\n            balance += amt\n            print(\"Done. New balance:\", balance)\n        else:\n            print(\"Invalid amount\")\n    elif choice == \"3\":\n        amt = int(input(\"Amount to withdraw: \"))\n        if 0 < amt <= balance:\n            balance -= amt\n            print(\"Collect your cash. Balance:\", balance)\n        else:\n            print(\"Insufficient funds or invalid amount\")\n    elif choice == \"4\":\n        print(\"Thank you!\")\n        break\n    else:\n        print(\"Invalid choice\")",
+      "howItWorksMarkdown": "Two loops: the first is a limited-attempts loop; the second is the menu loop (`while True` + `break`), a pattern used by almost every console program. The `for`/`while` `else` trick blocks the user after 3 wrong tries.",
+      "levelUpChallengesMarkdown": "After Day 13 convert each menu option into a function. After Day 30 turn it into a `BankAccount` class (Project 12).",
+      "levelUpChallenges": [
+        "After Day 13 convert each menu option into a function.",
+        "After Day 30 turn it into a `BankAccount` class (Project 12)."
+      ]
+    },
+    {
+      "id": "P5",
+      "number": 5,
+      "phase": 2,
+      "afterDay": 12,
+      "level": "Small",
+      "title": "To-Do List Manager",
+      "estimatedTime": "60 min",
+      "xp": 150,
+      "missionMarkdown": "A command-line task manager. You can add tasks, list them, mark them done and delete them. This is your first program that keeps a collection of data and changes it over time.",
+      "requirements": [
+        "Menu: add, view, complete, delete, quit",
+        "Tasks shown with numbers and a `[x]` / `[ ]` tick",
+        "Protect against invalid task numbers"
+      ],
+      "starterSolutionPython": "tasks = []   # each task: [text, done?]\n\nwhile True:\n    print(\"\\n1.Add  2.View  3.Done  4.Delete  5.Quit\")\n    ch = input(\"Choice: \")\n    if ch == \"1\":\n        tasks.append([input(\"Task: \"), False])\n    elif ch == \"2\":\n        if not tasks:\n            print(\"Nothing to do!\")\n        for i, (text, done) in enumerate(tasks, start=1):\n            print(f\"{i}. [{'x' if done else ' '}] {text}\")\n    elif ch in (\"3\", \"4\"):\n        num = int(input(\"Task number: \"))\n        if 1 <= num <= len(tasks):\n            if ch == \"3\":\n                tasks[num - 1][1] = True\n            else:\n                removed = tasks.pop(num - 1)\n                print(\"Deleted:\", removed[0])\n        else:\n            print(\"No such task\")\n    elif ch == \"5\":\n        break",
+      "howItWorksMarkdown": "Each task is a tiny list `[text, done]`. `enumerate(..., start=1)` gives friendly numbers. The menu loop from the ATM project reappears. List index = number - 1 is the usual trap, so we convert carefully and check the range first.",
+      "levelUpChallengesMarkdown": "Save tasks to a file when quitting and load them at start (Day 18). Add priorities and sort by them. Add due dates.",
+      "levelUpChallenges": [
+        "Save tasks to a file when quitting and load them at start (Day 18).",
+        "Add priorities and sort by them.",
+        "Add due dates."
+      ]
+    },
+    {
+      "id": "P6",
+      "number": 6,
+      "phase": 2,
+      "afterDay": 14,
+      "level": "Small",
+      "title": "Password Generator and Strength Checker",
+      "estimatedTime": "60 min",
+      "xp": 150,
+      "missionMarkdown": "A tool that creates random strong passwords and also judges how strong a password you type is. Practices functions, strings, random and conditions with real-life usefulness.",
+      "requirements": [
+        "`generate(length)` builds a random password using letters, digits and symbols",
+        "`strength(pw)` returns Weak / Medium / Strong based on length and character variety",
+        "A small menu to use both"
+      ],
+      "starterSolutionPython": "import random, string\n\ndef generate(length=12):\n    chars = string.ascii_letters + string.digits + \"!@#$%&*\"\n    return \"\".join(random.choice(chars) for _ in range(length))\n\ndef strength(pw):\n    score = 0\n    if len(pw) >= 8:  score += 1\n    if len(pw) >= 12: score += 1\n    if any(c.islower() for c in pw): score += 1\n    if any(c.isupper() for c in pw): score += 1\n    if any(c.isdigit() for c in pw): score += 1\n    if any(not c.isalnum() for c in pw): score += 1\n    if score <= 2: return \"Weak\"\n    if score <= 4: return \"Medium\"\n    return \"Strong\"\n\nprint(\"1. Generate  2. Check\")\nif input(\"Choice: \") == \"1\":\n    n = int(input(\"Length: \"))\n    pw = generate(n)\n    print(\"Password:\", pw, \"->\", strength(pw))\nelse:\n    print(strength(input(\"Password: \")))",
+      "howItWorksMarkdown": "`string.ascii_letters` is a ready-made alphabet. `\"\".join(... for ...)` builds the password from random picks. `any(...)` is `True` if at least one character passes the test. Every rule adds a point, and the total decides the label.",
+      "levelUpChallengesMarkdown": "Reject passwords found in a list of common ones such as `123456` and `password`. Make sure the generated password always contains at least one of each type. Never reuse your real passwords while testing!",
+      "levelUpChallenges": [
+        "Reject passwords found in a list of common ones such as `123456` and `password`.",
+        "Make sure the generated password always contains at least one of each type.",
+        "Never reuse your real passwords while testing!"
+      ]
+    },
+    {
+      "id": "P7",
+      "number": 7,
+      "phase": 2,
+      "afterDay": 16,
+      "level": "Small",
+      "title": "Contact Book",
+      "estimatedTime": "75 min",
+      "xp": 150,
+      "missionMarkdown": "A phone book that stores names and numbers in a dictionary. Search, add, update, delete and list contacts in alphabetical order.",
+      "requirements": [
+        "Add contact (reject duplicates, or ask to update)",
+        "Search by name, also by the beginning of a name",
+        "Delete and list all contacts sorted by name"
+      ],
+      "starterSolutionPython": "book = {}\n\ndef add():\n    name = input(\"Name: \").title()\n    if name in book:\n        print(\"Already exists:\", book[name])\n        return\n    book[name] = input(\"Phone: \")\n    print(\"Saved.\")\n\ndef search():\n    q = input(\"Search: \").lower()\n    found = False\n    for name, phone in book.items():\n        if name.lower().startswith(q):\n            print(f\"{name}: {phone}\")\n            found = True\n    if not found:\n        print(\"No match\")\n\ndef delete():\n    name = input(\"Delete who? \").title()\n    print(\"Deleted.\" if book.pop(name, None) else \"Not found.\")\n\ndef show():\n    for name in sorted(book):\n        print(f\"{name:<15} {book[name]}\")\n\nmenu = {\"1\": add, \"2\": search, \"3\": delete, \"4\": show}\nwhile True:\n    c = input(\"\\n1.Add  2.Search  3.Delete  4.List  5.Exit: \")\n    if c == \"5\":\n        break\n    menu.get(c, lambda: print(\"Invalid\"))()",
+      "howItWorksMarkdown": "Each action is a function, so the menu loop stays tiny. The dictionary `menu` maps the user's choice to the function to run. That is a very Pythonic way to replace a long `if/elif` chain. `{name:<15}` pads names to align columns.",
+      "levelUpChallengesMarkdown": "Allow several numbers per person (values become lists). Save to a file (Day 18). Validate phone numbers (10 digits only).",
+      "levelUpChallenges": [
+        "Allow several numbers per person (values become lists).",
+        "Save to a file (Day 18).",
+        "Validate phone numbers (10 digits only)."
+      ]
+    },
+    {
+      "id": "P8",
+      "number": 8,
+      "phase": 2,
+      "afterDay": 18,
+      "level": "Mid",
+      "title": "Quiz Game with High Scores",
+      "estimatedTime": "90 min",
+      "xp": 250,
+      "missionMarkdown": "A multiple-choice quiz with a question bank, a score, instant feedback and a high-score file that remembers the best players between runs.",
+      "requirements": [
+        "Questions stored as data (a list of dictionaries), shuffled each game",
+        "Validate answers (only A to D) and show the correct answer when wrong",
+        "Save the name and score to `highscores.txt` and show the top 3"
+      ],
+      "starterSolutionPython": "import random\n\nquestions = [\n    {\"q\": \"Which keyword defines a function?\",\n     \"options\": [\"func\", \"def\", \"fun\", \"define\"], \"answer\": 1},\n    {\"q\": \"What is 7 // 2 ?\",\n     \"options\": [\"3.5\", \"4\", \"3\", \"2\"], \"answer\": 2},\n    {\"q\": \"Which type is immutable?\",\n     \"options\": [\"list\", \"dict\", \"set\", \"tuple\"], \"answer\": 3},\n    {\"q\": \"What does len('code') return?\",\n     \"options\": [\"3\", \"4\", \"5\", \"2\"], \"answer\": 1},\n]\n\nrandom.shuffle(questions)\nscore = 0\nfor i, item in enumerate(questions, start=1):\n    print(f\"\\nQ{i}. {item['q']}\")\n    for letter, opt in zip(\"ABCD\", item[\"options\"]):\n        print(f\"  {letter}) {opt}\")\n    while True:\n        pick = input(\"Your answer: \").upper()\n        if pick in (\"A\", \"B\", \"C\", \"D\"):\n            break\n        print(\"Choose A, B, C or D.\")\n    if \"ABCD\".index(pick) == item[\"answer\"]:\n        print(\"Correct!\")\n        score += 1\n    else:\n        print(\"Wrong. Answer:\", item[\"options\"][item[\"answer\"]])\n\nprint(f\"\\nYou scored {score}/{len(questions)}\")\nname = input(\"Name for the leaderboard: \")\nwith open(\"highscores.txt\", \"a\") as f:\n    f.write(f\"{score},{name}\\n\")\n\nwith open(\"highscores.txt\") as f:\n    board = [line.strip().split(\",\") for line in f if \",\" in line]\nboard.sort(key=lambda r: int(r[0]), reverse=True)\nprint(\"\\n--- TOP 3 ---\")\nfor s, n in board[:3]:\n    print(n, s)",
+      "howItWorksMarkdown": "Data (`questions`) is separated from logic (the loop), so adding a question needs no code change. `zip(\"ABCD\", options)` pairs letters with choices. The leaderboard shows files + parsing + sorting with a key function working together.",
+      "levelUpChallengesMarkdown": "Add categories and difficulty levels, a timer with `time.time()`, lifelines such as 50/50, and load questions from a file.",
+      "levelUpChallenges": [
+        "Add categories and difficulty levels, a timer with `time.time()`, lifelines such as 50/50, and load questions from a file."
+      ]
+    },
+    {
+      "id": "P9",
+      "number": 9,
+      "phase": 3,
+      "afterDay": 22,
+      "level": "Mid",
+      "title": "Hangman",
+      "estimatedTime": "90 min",
+      "xp": 250,
+      "missionMarkdown": "The classic word game. The computer picks a secret word, shows blanks, and you guess letters. Six wrong guesses and the stick figure is complete.",
+      "requirements": [
+        "Random word from a list, shown as `_ _ _`",
+        "Reject repeated or invalid guesses",
+        "Show wrong letters and remaining lives",
+        "Win and lose screens"
+      ],
+      "starterSolutionPython": "import random\n\nwords = [\"python\", \"program\", \"variable\", \"function\", \"algorithm\", \"keyboard\"]\nsecret = random.choice(words)\nguessed, wrong, lives = set(), [], 6\n\nwhile lives > 0:\n    shown = \" \".join(c if c in guessed else \"_\" for c in secret)\n    print(\"\\n\" + shown, \"  Lives:\", lives, \"  Wrong:\", \", \".join(wrong))\n    if \"_\" not in shown:\n        print(\"You won! The word was\", secret)\n        break\n    g = input(\"Guess a letter: \").lower()\n    if len(g) != 1 or not g.isalpha():\n        print(\"One letter please.\")\n    elif g in guessed or g in wrong:\n        print(\"Already tried.\")\n    elif g in secret:\n        guessed.add(g)\n        print(\"Good guess!\")\n    else:\n        wrong.append(g)\n        lives -= 1\n        print(\"Nope!\")\nelse:\n    print(\"\\nGame over. The word was\", secret)",
+      "howItWorksMarkdown": "A set stores the correct guesses; the display line rebuilds the word each turn (letter if guessed, `_` otherwise). The loop `else` runs only when `lives` hit zero without `break`, meaning the player lost.",
+      "levelUpChallengesMarkdown": "Draw the hangman using ASCII art for each stage, load words from a file, add categories and a hint button costing one life.",
+      "levelUpChallenges": [
+        "Draw the hangman using ASCII art for each stage, load words from a file, add categories and a hint button costing one life."
+      ]
+    },
+    {
+      "id": "P10",
+      "number": 10,
+      "phase": 3,
+      "afterDay": 24,
+      "level": "Mid",
+      "title": "Tic-Tac-Toe for Two Players",
+      "estimatedTime": "90 min",
+      "xp": 250,
+      "missionMarkdown": "A two-player game on a $3 \\times 3$ board with win and draw detection. A great first look at \"game state\": the board is data, and the game loop updates it.\n\n```\n 0 | 1 | 2      Board = list of 9 cells (index 0..8)\n---+---+---     Winning lines (8 total):\n 3 | 4 | 5      rows:      (0,1,2) (3,4,5) (6,7,8)\n---+---+---     columns:   (0,3,6) (1,4,7) (2,5,8)\n 6 | 7 | 8      diagonals: (0,4,8) (2,4,6)\n```",
+      "requirements": [
+        "Board shown after each move with numbered cells",
+        "Reject taken or invalid cells",
+        "Detect all 8 winning lines and a draw"
+      ],
+      "starterSolutionPython": "board = [\" \"] * 9\nlines = [(0,1,2),(3,4,5),(6,7,8),(0,3,6),(1,4,7),(2,5,8),(0,4,8),(2,4,6)]\n\ndef show():\n    for r in range(3):\n        print(\" \" + \" | \".join(board[r*3:r*3+3]))\n        if r < 2: print(\"---+---+---\")\n\ndef winner():\n    for a, b, c in lines:\n        if board[a] != \" \" and board[a] == board[b] == board[c]:\n            return board[a]\n    return None\n\nplayer = \"X\"\nfor turn in range(9):\n    show()\n    while True:\n        move = input(f\"Player {player}, cell (0-8): \")\n        if move.isdigit() and 0 <= int(move) <= 8 and board[int(move)] == \" \":\n            board[int(move)] = player\n            break\n        print(\"Invalid or taken.\")\n    if winner():\n        show()\n        print(f\"Player {player} wins!\")\n        break\n    player = \"O\" if player == \"X\" else \"X\"\nelse:\n    show()\n    print(\"It's a draw!\")",
+      "howItWorksMarkdown": "The board is a list of 9 cells, and the 8 winning lines are stored as data (see diagram). `winner()` checks each line for three equal non-empty cells. The loop `else` handles a draw after 9 moves. Notice how the data layout makes the logic tiny.",
+      "levelUpChallengesMarkdown": "Play against the computer: first random moves, then \"win if you can, else block\", then the unbeatable minimax algorithm (recursion from this phase!).",
+      "levelUpChallenges": [
+        "Play against the computer: first random moves, then \"win if you can, else block\", then the unbeatable minimax algorithm (recursion from this phase!)."
+      ]
+    },
+    {
+      "id": "P11",
+      "number": 11,
+      "phase": 3,
+      "afterDay": 27,
+      "level": "Mid",
+      "title": "Conway's Game of Life",
+      "estimatedTime": "90 min",
+      "xp": 250,
+      "missionMarkdown": "A \"zero-player game\" invented by mathematician John Conway: cells on a grid live or die by simple neighbour rules, yet complex patterns (even moving \"gliders\") emerge. Practices 2D lists, nested loops and boundary checks.",
+      "requirements": [
+        "Rules: a live cell with 2 or 3 live neighbours survives; a dead cell with exactly 3 live neighbours is born; all others die",
+        "Print generations as `#` and `.`",
+        "Start from a glider pattern"
+      ],
+      "starterSolutionPython": "import time, os\n\nR, C = 10, 20\ngrid = [[0] * C for _ in range(R)]\nfor r, c in [(0, 1), (1, 2), (2, 0), (2, 1), (2, 2)]:   # glider\n    grid[r][c] = 1\n\ndef neighbours(r, c):\n    n = 0\n    for dr in (-1, 0, 1):\n        for dc in (-1, 0, 1):\n            if (dr or dc) and 0 <= r + dr < R and 0 <= c + dc < C:\n                n += grid[r + dr][c + dc]\n    return n\n\ndef step():\n    new = [[0] * C for _ in range(R)]\n    for r in range(R):\n        for c in range(C):\n            n = neighbours(r, c)\n            if grid[r][c] == 1 and n in (2, 3):\n                new[r][c] = 1\n            elif grid[r][c] == 0 and n == 3:\n                new[r][c] = 1\n    return new\n\nfor gen in range(30):\n    os.system(\"cls\" if os.name == \"nt\" else \"clear\")\n    print(\"Generation\", gen)\n    for row in grid:\n        print(\"\".join(\"#\" if x else \".\" for x in row))\n    grid = step()\n    time.sleep(0.2)",
+      "howItWorksMarkdown": "`neighbours` checks the 8 surrounding cells with boundary tests. `step` builds a NEW grid so that all cells update at the same moment from the old state. Watch the glider crawl diagonally across the screen!",
+      "levelUpChallengesMarkdown": "Wrap the edges (torus world), let the user draw the start pattern, count the population per generation, try other patterns: blinker, pulsar, Gosper glider gun.",
+      "levelUpChallenges": [
+        "Wrap the edges (torus world), let the user draw the start pattern, count the population per generation, try other patterns: blinker, pulsar, Gosper glider gun."
+      ]
+    },
+    {
+      "id": "P12",
+      "number": 12,
+      "phase": 4,
+      "afterDay": 30,
+      "level": "High",
+      "title": "Bank Management System",
+      "estimatedTime": "2 hours",
+      "xp": 400,
+      "missionMarkdown": "Extend the ATM into a full object-oriented system: several accounts, savings and current account types, a transaction history, and money transfers between accounts.",
+      "requirements": [
+        "`Account` base class; `SavingsAccount` adds interest; `CurrentAccount` allows an overdraft",
+        "Every deposit, withdrawal and transfer is recorded in a history list",
+        "`Bank` class stores accounts in a dictionary by account number"
+      ],
+      "starterSolutionPython": "class Account:\n    def __init__(self, number, owner, balance=0):\n        self.number, self.owner, self.balance = number, owner, balance\n        self.history = []\n    def deposit(self, amt):\n        if amt <= 0:\n            raise ValueError(\"Amount must be positive\")\n        self.balance += amt\n        self.history.append((\"deposit\", amt))\n    def withdraw(self, amt):\n        if amt > self.limit():\n            raise ValueError(\"Insufficient funds\")\n        self.balance -= amt\n        self.history.append((\"withdraw\", amt))\n    def limit(self):\n        return self.balance\n\nclass SavingsAccount(Account):\n    def add_interest(self, rate=0.04):\n        self.deposit(round(self.balance * rate, 2))\n\nclass CurrentAccount(Account):\n    def limit(self):\n        return self.balance + 1000     # overdraft allowance\n\nclass Bank:\n    def __init__(self):\n        self.accounts = {}\n    def open(self, acc):\n        self.accounts[acc.number] = acc\n    def transfer(self, src, dst, amt):\n        self.accounts[src].withdraw(amt)\n        self.accounts[dst].deposit(amt)\n\nbank = Bank()\nbank.open(SavingsAccount(1, \"Asha\", 5000))\nbank.open(CurrentAccount(2, \"Ravi\", 200))\nbank.transfer(1, 2, 1500)\nbank.accounts[1].add_interest()\nfor a in bank.accounts.values():\n    print(a.number, a.owner, a.balance, a.history)",
+      "howItWorksMarkdown": "Polymorphism at work: `withdraw` calls `self.limit()`, and each account type answers differently. The `Bank` holds objects in a dictionary for instant lookup. Errors are raised as exceptions so the caller decides how to react.",
+      "levelUpChallengesMarkdown": "Add a menu interface, save and load all accounts with JSON (Day 40), PINs, monthly statements, and transfer fees.",
+      "levelUpChallenges": [
+        "Add a menu interface, save and load all accounts with JSON (Day 40), PINs, monthly statements, and transfer fees."
+      ]
+    },
+    {
+      "id": "P13",
+      "number": 13,
+      "phase": 4,
+      "afterDay": 32,
+      "level": "High",
+      "title": "Expense Tracker with Saved Data",
+      "estimatedTime": "2 hours",
+      "xp": 400,
+      "missionMarkdown": "Track income and expenses by category, see monthly summaries, and store everything in a JSON file so your data survives. Combines dictionaries, files, error handling, functions and sorting in one genuinely useful program.",
+      "requirements": [
+        "Add expenses with date, category, amount and note",
+        "Summary by category with percentages and a text bar chart",
+        "Load from and save to `expenses.json`"
+      ],
+      "starterSolutionPython": "import json, os\nfrom datetime import date\n\nFILE = \"expenses.json\"\n\ndef load():\n    if os.path.exists(FILE):\n        with open(FILE) as f:\n            return json.load(f)\n    return []\n\ndef save(data):\n    with open(FILE, \"w\") as f:\n        json.dump(data, f, indent=2)\n\ndef add(data):\n    try:\n        amt = float(input(\"Amount: \"))\n    except ValueError:\n        print(\"Invalid amount\"); return\n    data.append({\"date\": str(date.today()), \"category\": input(\"Category: \").title(),\n                 \"amount\": amt, \"note\": input(\"Note: \")})\n    save(data)\n\ndef summary(data):\n    totals = {}\n    for e in data:\n        totals[e[\"category\"]] = totals.get(e[\"category\"], 0) + e[\"amount\"]\n    grand = sum(totals.values()) or 1\n    for cat, t in sorted(totals.items(), key=lambda kv: kv[1], reverse=True):\n        bar = \"#\" * int(t / grand * 30)\n        print(f\"{cat:<12} {t:>9.2f} {t / grand:>5.0%} {bar}\")\n    print(f\"{'TOTAL':<12} {grand:>9.2f}\")\n\ndata = load()\nwhile True:\n    c = input(\"\\n1.Add  2.Summary  3.Quit: \")\n    if c == \"1\":   add(data)\n    elif c == \"2\": summary(data)\n    elif c == \"3\": break",
+      "howItWorksMarkdown": "JSON turns lists and dictionaries into text and back, so complex data can be saved in one line. `summary` groups by category using the Day 16 dictionary pattern, sorts by value, and draws a bar with `#` repeated in proportion. Format codes like `>9.2f` and `>5.0%` align the report neatly.",
+      "levelUpChallengesMarkdown": "Monthly filters, budget limits with warnings, export to CSV, search by note, edit or delete entries, and a chart with `matplotlib`.",
+      "levelUpChallenges": [
+        "Monthly filters, budget limits with warnings, export to CSV, search by note, edit or delete entries, and a chart with `matplotlib`."
+      ]
+    },
+    {
+      "id": "P14",
+      "number": 14,
+      "phase": 4,
+      "afterDay": 35,
+      "level": "High",
+      "title": "Maze Solver",
+      "estimatedTime": "2 hours",
+      "xp": 400,
+      "missionMarkdown": "Load a text maze and find the shortest path from `S` to `E` using BFS, then draw the path on the maze. The same idea powers GPS apps and game characters that chase you.\n\n```\nS . # . . . . .     Maze as a grid of text:\n. # # . # # # .     # wall    . open path\n. . . . # . . .     S start   E exit\n# . # # # . # .     * = shortest path found by BFS\n. . # . . . # .\n. # # . # # # .\n. . . . # . . E\n```",
+      "requirements": [
+        "Maze stored as a list of strings (`#` wall, `.` path)",
+        "BFS with parent tracking to reconstruct the path",
+        "Print the solved maze with `*` marking the route"
+      ],
+      "starterSolutionPython": "from collections import deque\n\nmaze = [\"S.#.....\",\n        \".##.###.\",\n        \"....#...\",\n        \"#.###.#.\",\n        \"..#...#.\",\n        \".##.###.\",\n        \"....#..E\"]\ngrid = [list(row) for row in maze]\nR, C = len(grid), len(grid[0])\n\ndef find(ch):\n    for r in range(R):\n        for c in range(C):\n            if grid[r][c] == ch:\n                return r, c\n\nstart, end = find(\"S\"), find(\"E\")\nparent = {start: None}\nq = deque([start])\n\nwhile q:\n    r, c = q.popleft()\n    if (r, c) == end:\n        break\n    for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n        nr, nc = r + dr, c + dc\n        if 0 <= nr < R and 0 <= nc < C and grid[nr][nc] != \"#\" and (nr, nc) not in parent:\n            parent[(nr, nc)] = (r, c)\n            q.append((nr, nc))\n\nif end in parent:\n    cur = parent[end]\n    steps = 1\n    while cur != start:\n        grid[cur[0]][cur[1]] = \"*\"\n        cur = parent[cur]\n        steps += 1\n    print(\"Shortest path:\", steps, \"steps\")\nelse:\n    print(\"No path!\")\nprint(\"\\n\".join(\"\".join(row) for row in grid))",
+      "howItWorksMarkdown": "`parent` records, for every cell, the cell we came from. It doubles as the \"visited\" set. After BFS reaches the exit, we follow parents backwards to rebuild the route. Because BFS explores in rings of increasing distance, the path is guaranteed shortest.",
+      "levelUpChallengesMarkdown": "Read mazes from a file, generate random mazes with DFS backtracking, allow diagonal moves, add weighted terrain and upgrade to Dijkstra or A* search.",
+      "levelUpChallenges": [
+        "Read mazes from a file, generate random mazes with DFS backtracking, allow diagonal moves, add weighted terrain and upgrade to Dijkstra or A* search."
+      ]
+    },
+    {
+      "id": "P15",
+      "number": 15,
+      "phase": 5,
+      "afterDay": 39,
+      "level": "Extreme",
+      "title": "Sudoku Solver",
+      "estimatedTime": "3 hours",
+      "xp": 600,
+      "missionMarkdown": "Given a partly filled $9 \\times 9$ Sudoku, fill it completely by backtracking: try a digit in an empty cell, move on, and undo when you hit a dead end. This single idea solves the hardest puzzles in milliseconds.",
+      "requirements": [
+        "Check row, column and $3 \\times 3$ box rules",
+        "Recursive solver that finds the first empty cell",
+        "Pretty-print the board with box separators",
+        "Bonus: count solutions to check puzzle uniqueness"
+      ],
+      "starterSolutionPython": "board = [\n    [5,3,0,0,7,0,0,0,0], [6,0,0,1,9,5,0,0,0], [0,9,8,0,0,0,0,6,0],\n    [8,0,0,0,6,0,0,0,3], [4,0,0,8,0,3,0,0,1], [7,0,0,0,2,0,0,0,6],\n    [0,6,0,0,0,0,2,8,0], [0,0,0,4,1,9,0,0,5], [0,0,0,0,8,0,0,7,9]]\n\ndef ok(r, c, d):\n    if d in board[r]:\n        return False\n    if any(board[i][c] == d for i in range(9)):\n        return False\n    br, bc = 3 * (r // 3), 3 * (c // 3)\n    return all(board[i][j] != d for i in range(br, br + 3) for j in range(bc, bc + 3))\n\ndef solve():\n    for r in range(9):\n        for c in range(9):\n            if board[r][c] == 0:\n                for d in range(1, 10):\n                    if ok(r, c, d):\n                        board[r][c] = d\n                        if solve():\n                            return True\n                        board[r][c] = 0     # undo\n                return False                # no digit fits: backtrack\n    return True                             # no empty cell left\n\ndef show():\n    for r in range(9):\n        if r % 3 == 0 and r: print(\"------+-------+------\")\n        print(\" | \".join(\" \".join(str(x) for x in board[r][i:i + 3]) for i in (0, 3, 6)))\n\nprint(\"Solved!\" if solve() else \"No solution\")\nshow()",
+      "howItWorksMarkdown": "`ok` checks the three Sudoku rules; the box corner is found with `3 * (r // 3)`. `solve` finds the first empty cell, tries 1 to 9, recurses, and resets the cell to `0` if the deeper search fails. Returning `False` from a cell with no valid digit forces the previous cell to try its next digit: that is backtracking in action.",
+      "levelUpChallengesMarkdown": "Pick the empty cell with the fewest candidates first (huge speed-up), generate new puzzles by removing numbers from a solved grid, add a GUI with `tkinter` or `pygame`, or solve it with bitmasks.",
+      "levelUpChallenges": [
+        "Pick the empty cell with the fewest candidates first (huge speed-up), generate new puzzles by removing numbers from a solved grid, add a GUI with `tkinter` or `pygame`, or solve it with bitmasks."
+      ]
+    },
+    {
+      "id": "P16",
+      "number": 16,
+      "phase": 5,
+      "afterDay": 40,
+      "level": "Extreme",
+      "title": "Text Adventure RPG Engine",
+      "estimatedTime": "4+ hours",
+      "xp": 600,
+      "missionMarkdown": "The final boss: a data-driven text adventure with rooms, items, an inventory, locked doors, monsters and turn-based combat. You combine classes, dictionaries, loops, JSON-style data, graphs (rooms are nodes, exits are edges) and game-state thinking. Then you expand it into YOUR own world, story and characters.",
+      "requirements": [
+        "Rooms stored as data, connected by directions (a graph)",
+        "Commands: `go north`, `take sword`, `use key`, `inventory`, `look`, `quit`",
+        "Locked door that needs a key; a monster that must be fought",
+        "Win by reaching the treasure room alive"
+      ],
+      "starterSolutionPython": "import random\n\nrooms = {\n    \"Hall\":    {\"desc\": \"A dusty hall with torches.\",\n                \"exits\": {\"north\": \"Library\", \"east\": \"Armory\"}, \"items\": [\"key\"]},\n    \"Library\": {\"desc\": \"Shelves of ancient books.\",\n                \"exits\": {\"south\": \"Hall\", \"east\": \"Vault\"},     \"items\": []},\n    \"Armory\":  {\"desc\": \"Racks of rusty weapons.\",\n                \"exits\": {\"west\": \"Hall\"},                       \"items\": [\"sword\"]},\n    \"Vault\":   {\"desc\": \"A glittering treasure vault!\",\n                \"exits\": {\"west\": \"Library\"},                    \"items\": [\"treasure\"]},\n}\nlocked = {(\"Library\", \"east\"): \"key\"}\n\nclass Player:\n    def __init__(self):\n        self.room, self.hp, self.inv = \"Hall\", 20, []\n\nclass Monster:\n    def __init__(self):\n        self.hp = 12\n\nplayer, goblin = Player(), Monster()\nprint(\"Welcome, adventurer! Find the treasure in the Vault.\")\n\ndef fight():\n    global goblin\n    print(\"A goblin blocks the Vault door!\")\n    while goblin.hp > 0 and player.hp > 0:\n        dmg = random.randint(4, 8) if \"sword\" in player.inv else random.randint(1, 3)\n        goblin.hp -= dmg\n        print(f\"You hit the goblin for {dmg}.\")\n        if goblin.hp > 0:\n            hit = random.randint(1, 5)\n            player.hp -= hit\n            print(f\"The goblin hits you for {hit}. HP: {player.hp}\")\n    return player.hp > 0\n\nwhile player.hp > 0:\n    room = rooms[player.room]\n    print(f\"\\n[{player.room}] {room['desc']}\")\n    print(f\"Items: {room['items'] or 'none'}   HP: {player.hp}\")\n    cmd = input(\"> \").lower().split()\n    if not cmd:\n        continue\n    if cmd[0] == \"quit\":\n        break\n    elif cmd[0] == \"look\":\n        print(\"Exits:\", \", \".join(room[\"exits\"]))\n    elif cmd[0] == \"inventory\":\n        print(\"You carry:\", player.inv or \"nothing\")\n    elif cmd[0] == \"take\" and len(cmd) > 1 and cmd[1] in room[\"items\"]:\n        room[\"items\"].remove(cmd[1])\n        player.inv.append(cmd[1])\n        print(\"Taken:\", cmd[1])\n        if cmd[1] == \"treasure\":\n            print(\"YOU WIN! The treasure is yours!\")\n            break\n    elif cmd[0] == \"go\" and len(cmd) > 1 and cmd[1] in room[\"exits\"]:\n        need = locked.get((player.room, cmd[1]))\n        if need and need not in player.inv:\n            print(\"The door is locked. You need a\", need)\n            continue\n        player.room = room[\"exits\"][cmd[1]]\n        if player.room == \"Vault\" and goblin.hp > 0 and not fight():\n            print(\"You were defeated. GAME OVER.\")\n    else:\n        print(\"I don't understand that.\")",
+      "howItWorksMarkdown": "The world is data (a dictionary of rooms), and the loop is a tiny command interpreter. Movement follows graph edges; the `locked` dictionary adds a rule without changing the movement code. The `fight` function is a small simulation using `random`. Because the world is data, you extend the game by adding entries, not code.",
+      "levelUpChallengesMarkdown": "Split into classes (`Room`, `Item`, `Character`), load the world from a JSON file, add NPC dialogue, a save/load system, shops with gold, multiple monsters with different stats, a `map` command, random events, and a level-up system. Share your game with friends!",
+      "levelUpChallenges": [
+        "Split into classes (`Room`, `Item`, `Character`), load the world from a JSON file, add NPC dialogue, a save/load system, shops with gold, multiple monsters with different stats, a `map` command, random events, and a level-up system.",
+        "Share your game with friends!"
+      ]
+    }
+  ]
+}

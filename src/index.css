@@ -1,0 +1,60 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --mq-bg: #f7f9fa;
+  --mq-surface: #ffffff;
+  --mq-surface-muted: #f0f4f8;
+  --mq-border: #e5e7eb;
+  --mq-border-strong: #d1d5db;
+  --mq-text: #1f2937;
+  --mq-text-muted: #6b7280;
+
+  --mq-green: #58cc02;
+  --mq-green-shadow: #46a302;
+  --mq-blue: #1cb0f6;
+  --mq-blue-shadow: #148bc4;
+  --mq-amber: #ff9600;
+  --mq-amber-shadow: #cc7800;
+  --mq-purple: #ce82ff;
+  --mq-purple-shadow: #a556db;
+  --mq-crimson: #ff4b4b;
+  --mq-crimson-shadow: #cc3232;
+  --mq-gold: #ffc800;
+  --mq-gold-shadow: #d4a600;
+}
+
+.dark {
+  --mq-bg: #131f24;
+  --mq-surface: #1b2a32;
+  --mq-surface-muted: #223540;
+  --mq-border: #2c4350;
+  --mq-border-strong: #375363;
+  --mq-text: #f1f5f9;
+  --mq-text-muted: #94a3b8;
+}
+
+html,
+body {
+  font-family: 'Nunito', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: var(--mq-bg);
+  color: var(--mq-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+code,
+pre,
+.font-mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Tactile Duolingo-style 3D pressable button utility */
+.mq-btn-3d {
+  transition: transform 80ms ease, box-shadow 80ms ease, filter 120ms ease;
+}
+
+.mq-btn-3d:active:not(:disabled) {
+  transform: translateY(3px);
+}
