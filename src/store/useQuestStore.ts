@@ -59,6 +59,61 @@ export function computeTotalXp(
   return questionXp + projectXp + Math.max(0, bonusXp);
 }
 
+export function migrateUserState(persisted: unknown): UserState {
+  const defaults = createInitialUserState();
+  if (!persisted || typeof persisted !== 'object') {
+    return defaults;
+  }
+  const raw = persisted as Partial<UserState>;
+  const completedQuestions =
+    raw.completedQuestions && typeof raw.completedQuestions === 'object'
+      ? raw.completedQuestions
+      : {};
+  const completedProjects =
+    raw.completedProjects && typeof raw.completedProjects === 'object'
+      ? raw.completedProjects
+      : {};
+  const bonusXp = typeof raw.bonusXp === 'number' ? raw.bonusXp : 0;
+
+  return {
+    userName:
+      typeof raw.userName === 'string' && raw.userName.trim()
+        ? raw.userName
+        : defaults.userName,
+    bonusXp,
+    totalXp: computeTotalXp(completedQuestions, completedProjects, bonusXp),
+    currentStreak:
+      typeof raw.currentStreak === 'number' ? raw.currentStreak : 0,
+    longestStreak:
+      typeof raw.longestStreak === 'number' ? raw.longestStreak : 0,
+    lastActiveDate:
+      typeof raw.lastActiveDate === 'string' ? raw.lastActiveDate : null,
+    weekendFreezeUsedWeek:
+      typeof raw.weekendFreezeUsedWeek === 'string'
+        ? raw.weekendFreezeUsedWeek
+        : null,
+    completedQuestions,
+    bookmarkedQuestions: Array.isArray(raw.bookmarkedQuestions)
+      ? raw.bookmarkedQuestions
+      : [],
+    questionCode:
+      raw.questionCode && typeof raw.questionCode === 'object'
+        ? raw.questionCode
+        : {},
+    dayReviews:
+      raw.dayReviews && typeof raw.dayReviews === 'object'
+        ? raw.dayReviews
+        : {},
+    completedProjects,
+    reviewBonusCount:
+      typeof raw.reviewBonusCount === 'number' ? raw.reviewBonusCount : 0,
+    settings: {
+      ...defaults.settings,
+      ...(raw.settings && typeof raw.settings === 'object' ? raw.settings : {}),
+    },
+  };
+}
+
 export interface QuestStore extends UserState {
   setUserName: (name: string) => void;
   updateSettings: (partial: Partial<UserSettings>) => void;
@@ -468,7 +523,8 @@ export const useQuestStore = create<QuestStore>()(
     {
       name: STORAGE_KEY,
       storage: createJSONStorage(() => localStorage),
-      version: 1,
+      version: 2,
+      migrate: (persistedState) => migrateUserState(persistedState),
     }
   )
 );

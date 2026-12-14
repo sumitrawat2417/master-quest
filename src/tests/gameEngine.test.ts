@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { curriculum, getDayByNumber, getProjectById } from '../data';
 import {
   WEEKEND_REVIEW_BONUS_XP,
+  migrateUserState,
   useQuestStore,
 } from '../store/useQuestStore';
 import { isDayUnlocked, isProjectUnlocked } from '../utils/progression';
@@ -188,5 +189,36 @@ describe('QuestStore Actions & Backup', () => {
     // Clearing code removes the entry cleanly
     useQuestStore.getState().saveQuestionCode('Q1', '', 'python');
     expect(useQuestStore.getState().questionCode['Q1']).toBeUndefined();
+  });
+
+  it('migrates v1 persisted state without questionCode seamlessly to v2', () => {
+    const legacyV1State = {
+      userName: 'Asha',
+      totalXp: 10,
+      currentStreak: 3,
+      longestStreak: 3,
+      lastActiveDate: '2026-12-13',
+      completedQuestions: {
+        Q1: {
+          status: 'solved_solo',
+          xpEarned: 10,
+          completedAt: '2026-12-13',
+          needsReview: false,
+        },
+      },
+      dayReviews: {
+        '1': { conceptRead: true, confidence: 5, learnedNote: 'Great!' },
+      },
+      completedProjects: {},
+      settings: { theme: 'dark' },
+    };
+
+    const migrated = migrateUserState(legacyV1State);
+    expect(migrated.userName).toBe('Asha');
+    expect(migrated.totalXp).toBe(10);
+    expect(migrated.questionCode).toEqual({});
+    expect(migrated.bookmarkedQuestions).toEqual([]);
+    expect(migrated.settings.theme).toBe('dark');
+    expect(migrated.settings.copyCoachEnabled).toBe(true);
   });
 });
