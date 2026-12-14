@@ -165,10 +165,14 @@ describe('QuestStore Actions & Backup', () => {
     const day1 = getDayByNumber(1)!;
     useQuestStore.getState().setUserName('Sumit');
     useQuestStore.getState().completeQuestion(day1.questions[0], 'solo', '2026-12-13');
+    useQuestStore
+      .getState()
+      .saveQuestionCode('Q1', 'print("Hello, World!")', 'python');
 
     const exported = useQuestStore.getState().exportProgressJson();
     useQuestStore.getState().resetProgress();
     expect(useQuestStore.getState().totalXp).toBe(0);
+    expect(useQuestStore.getState().questionCode['Q1']).toBeUndefined();
 
     const bad = useQuestStore.getState().importProgressJson('{"invalid": true}');
     expect(bad.ok).toBe(false);
@@ -177,5 +181,12 @@ describe('QuestStore Actions & Backup', () => {
     expect(good.ok).toBe(true);
     expect(useQuestStore.getState().userName).toBe('Sumit');
     expect(useQuestStore.getState().totalXp).toBe(10);
+    expect(useQuestStore.getState().questionCode['Q1']?.code).toBe(
+      'print("Hello, World!")'
+    );
+
+    // Clearing code removes the entry cleanly
+    useQuestStore.getState().saveQuestionCode('Q1', '', 'python');
+    expect(useQuestStore.getState().questionCode['Q1']).toBeUndefined();
   });
 });

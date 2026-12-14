@@ -6,6 +6,7 @@ import type {
   DayReviewRecord,
   Project,
   Question,
+  SavedQuestionCode,
   UserSettings,
   UserState,
 } from '../types/quest';
@@ -34,6 +35,7 @@ export function createInitialUserState(): UserState {
     weekendFreezeUsedWeek: null,
     completedQuestions: {},
     bookmarkedQuestions: [],
+    questionCode: {},
     dayReviews: {},
     completedProjects: {},
     reviewBonusCount: 0,
@@ -67,6 +69,11 @@ export interface QuestStore extends UserState {
     dateKey?: string
   ) => { xpGained: number };
   toggleBookmark: (questionId: string) => void;
+  saveQuestionCode: (
+    questionId: string,
+    code: string,
+    language?: 'python' | 'c'
+  ) => void;
   setDayReflection: (
     dayNumber: number,
     confidence: number | null,
@@ -187,6 +194,23 @@ export const useQuestStore = create<QuestStore>()(
               ? state.bookmarkedQuestions.filter((id) => id !== questionId)
               : [...state.bookmarkedQuestions, questionId],
           };
+        });
+      },
+
+      saveQuestionCode: (questionId, code, language = 'python') => {
+        set((state) => {
+          const nextMap = { ...state.questionCode };
+          if (code.length === 0) {
+            delete nextMap[questionId];
+          } else {
+            const record: SavedQuestionCode = {
+              code,
+              language,
+              updatedAt: new Date().toISOString(),
+            };
+            nextMap[questionId] = record;
+          }
+          return { questionCode: nextMap };
         });
       },
 
@@ -359,6 +383,7 @@ export const useQuestStore = create<QuestStore>()(
           weekendFreezeUsedWeek: s.weekendFreezeUsedWeek,
           completedQuestions: s.completedQuestions,
           bookmarkedQuestions: s.bookmarkedQuestions,
+          questionCode: s.questionCode,
           dayReviews: s.dayReviews,
           completedProjects: s.completedProjects,
           reviewBonusCount: s.reviewBonusCount,
@@ -415,6 +440,10 @@ export const useQuestStore = create<QuestStore>()(
             bookmarkedQuestions: Array.isArray(parsed.bookmarkedQuestions)
               ? parsed.bookmarkedQuestions
               : [],
+            questionCode:
+              parsed.questionCode && typeof parsed.questionCode === 'object'
+                ? parsed.questionCode
+                : {},
             dayReviews: parsed.dayReviews ?? {},
             completedProjects,
             reviewBonusCount:

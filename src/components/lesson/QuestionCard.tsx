@@ -3,26 +3,36 @@ import type {
   CompletedQuestionRecord,
   Question,
   QuestionCardState,
+  SavedQuestionCode,
 } from '../../types/quest';
 import { CodeBlock } from '../common/CodeBlock';
 import { MarkdownRenderer } from '../common/MarkdownRenderer';
 import { QuestIcon } from '../common/QuestIcon';
 import { TactileButton } from '../common/TactileButton';
+import { QuestionCodeEditor } from './QuestionCodeEditor';
 
 interface QuestionCardProps {
   question: Question;
   record?: CompletedQuestionRecord;
+  savedCode?: SavedQuestionCode;
   isBookmarked: boolean;
   onComplete: (question: Question, mode: 'solo' | 'with_help') => void;
   onToggleBookmark: (questionId: string) => void;
+  onSaveCode?: (
+    questionId: string,
+    code: string,
+    language: 'python' | 'c'
+  ) => void;
 }
 
 export function QuestionCard({
   question,
   record,
+  savedCode,
   isBookmarked,
   onComplete,
   onToggleBookmark,
+  onSaveCode,
 }: QuestionCardProps) {
   const [localState, setLocalState] = useState<QuestionCardState>(
     record ? 'COMPLETED' : 'UNSOLVED'
@@ -30,6 +40,9 @@ export function QuestionCard({
   const [revealedHints, setRevealedHints] = useState(0);
   const [confirmPeek, setConfirmPeek] = useState(false);
   const [expandedWhenDone, setExpandedWhenDone] = useState(false);
+  const [showEditor, setShowEditor] = useState(
+    Boolean(savedCode?.code.trim())
+  );
   const [activeLang, setActiveLang] = useState<'python' | 'c'>('python');
 
   const cardState: QuestionCardState = record ? 'COMPLETED' : localState;
@@ -67,6 +80,8 @@ export function QuestionCard({
   const showSolutionSection =
     cardState === 'SOLUTION_REVEALED' ||
     (cardState === 'COMPLETED' && expandedWhenDone);
+  const hasSavedCode = Boolean(savedCode?.code.trim());
+  const canEditCode = Boolean(onSaveCode);
 
   return (
     <article
@@ -136,6 +151,31 @@ export function QuestionCard({
                 {record.needsReview ? 'Queued for Review' : 'Solved Solo'}
               </span>
             </span>
+          )}
+
+          {canEditCode && (
+            <button
+              type="button"
+              onClick={() => {
+                if (cardState === 'COMPLETED' && !expandedWhenDone) {
+                  setExpandedWhenDone(true);
+                  setShowEditor(true);
+                } else {
+                  setShowEditor((v) => !v);
+                }
+              }}
+              aria-label={`Toggle my code editor for ${question.id}`}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border-2 text-xs font-black transition-colors cursor-pointer ${
+                showEditor
+                  ? 'bg-[#1CB0F6]/15 border-[#1CB0F6]/50 text-[#148BC4] dark:text-[#57C9FF]'
+                  : hasSavedCode
+                    ? 'bg-[#58CC02]/12 border-[#58CC02]/40 text-[#46A302] dark:text-[#7CE826]'
+                    : 'border-[var(--mq-border)] text-[var(--mq-text-muted)] hover:text-[var(--mq-text)]'
+              }`}
+            >
+              <QuestIcon name="Terminal" className="w-3.5 h-3.5" />
+              <span>{hasSavedCode ? 'My Code (Saved)' : 'My Code'}</span>
+            </button>
           )}
 
           <button
@@ -237,64 +277,98 @@ export function QuestionCard({
             </div>
           )}
 
-          {/* Solution & Explanation */}
-          {showSolutionSection && (
-            <div className="space-y-3 pt-2 border-t-2 border-dashed border-[var(--mq-border)]">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[#58CC02]">
-                  <QuestIcon name="Code2" className="w-4 h-4" />
-                  <span>Solution &amp; Breakdown</span>
-                </span>
-
-                {hasC && (
-                  <div className="inline-flex rounded-xl bg-[var(--mq-surface-muted)] p-1 border border-[var(--mq-border)]">
-                    <button
-                      type="button"
-                      onClick={() => setActiveLang('python')}
-                      className={`px-3 py-1 rounded-lg text-xs font-black cursor-pointer transition-colors ${
-                        activeLang === 'python'
-                          ? 'bg-[#1CB0F6] text-white'
-                          : 'text-[var(--mq-text-muted)]'
-                      }`}
-                    >
-                      Python
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setActiveLang('c')}
-                      className={`px-3 py-1 rounded-lg text-xs font-black cursor-pointer transition-colors ${
-                        activeLang === 'c'
-                          ? 'bg-[#1CB0F6] text-white'
-                          : 'text-[var(--mq-text-muted)]'
-                      }`}
-                    >
-                      C Version
-                    </button>
+          {/* My Code Scratchpad & Reference Solution (side-by-side on desktop when both open) */}
+          {(showEditor && canEditCode) || showSolutionSection ? (
+            <div
+              className={`grid grid-cols-1 gap-4 items-start pt-2 ${
+                showEditor && canEditCode && showSolutionSection
+                  ? 'lg:grid-cols-2'
+                  : ''
+              }`}
+            >
+              {showEditor && canEditCode && onSaveCode && (
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[#148BC4] dark:text-[#57C9FF]">
+                      <QuestIcon name="Terminal" className="w-4 h-4" />
+                      <span>Your Written Code</span>
+                    </span>
                   </div>
-                )}
-              </div>
-
-              <CodeBlock
-                code={
-                  activeLang === 'c' && question.solutions.c
-                    ? question.solutions.c
-                    : question.solutions.python
-                }
-                language={activeLang === 'c' && question.solutions.c ? 'c' : 'python'}
-                discourageCopy
-                label={
-                  activeLang === 'c' && question.solutions.c
-                    ? 'C Solution'
-                    : 'Python Solution'
-                }
-              />
-
-              <div className="rounded-2xl bg-[var(--mq-surface-muted)]/70 border border-[var(--mq-border)] p-4 space-y-1.5">
-                <div className="text-xs font-black uppercase tracking-wider text-[var(--mq-text-muted)]">
-                  Why It Works
+                  <QuestionCodeEditor
+                    questionId={question.id}
+                    initialCode={savedCode?.code ?? ''}
+                    initialLanguage={savedCode?.language ?? 'python'}
+                    hasC={hasC}
+                    onSave={onSaveCode}
+                  />
                 </div>
-                <MarkdownRenderer content={question.explanationMarkdown} />
+              )}
+
+              {showSolutionSection && (
+                <div className="space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[#58CC02]">
+                      <QuestIcon name="Code2" className="w-4 h-4" />
+                      <span>Reference Solution</span>
+                    </span>
+
+                    {hasC && (
+                      <div className="inline-flex rounded-xl bg-[var(--mq-surface-muted)] p-1 border border-[var(--mq-border)]">
+                        <button
+                          type="button"
+                          onClick={() => setActiveLang('python')}
+                          className={`px-3 py-1 rounded-lg text-xs font-black cursor-pointer transition-colors ${
+                            activeLang === 'python'
+                              ? 'bg-[#1CB0F6] text-white'
+                              : 'text-[var(--mq-text-muted)]'
+                          }`}
+                        >
+                          Python
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setActiveLang('c')}
+                          className={`px-3 py-1 rounded-lg text-xs font-black cursor-pointer transition-colors ${
+                            activeLang === 'c'
+                              ? 'bg-[#1CB0F6] text-white'
+                              : 'text-[var(--mq-text-muted)]'
+                          }`}
+                        >
+                          C Version
+                        </button>
+                      </div>
+                    )}
+                  </div>
+
+                  <CodeBlock
+                    code={
+                      activeLang === 'c' && question.solutions.c
+                        ? question.solutions.c
+                        : question.solutions.python
+                    }
+                    language={
+                      activeLang === 'c' && question.solutions.c
+                        ? 'c'
+                        : 'python'
+                    }
+                    discourageCopy
+                    label={
+                      activeLang === 'c' && question.solutions.c
+                        ? 'C Solution'
+                        : 'Python Solution'
+                    }
+                  />
+                </div>
+              )}
+            </div>
+          ) : null}
+
+          {showSolutionSection && (
+            <div className="rounded-2xl bg-[var(--mq-surface-muted)]/70 border border-[var(--mq-border)] p-4 space-y-1.5">
+              <div className="text-xs font-black uppercase tracking-wider text-[var(--mq-text-muted)]">
+                Why It Works
               </div>
+              <MarkdownRenderer content={question.explanationMarkdown} />
             </div>
           )}
 

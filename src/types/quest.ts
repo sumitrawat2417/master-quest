@@ -127,6 +127,12 @@ export interface CompletedProjectRecord {
   completedAt?: string;
 }
 
+export interface SavedQuestionCode {
+  code: string;
+  language: 'python' | 'c';
+  updatedAt: string;
+}
+
 export type ThemeMode = 'light' | 'dark';
 export type UnlockMode = 'guided' | 'free';
 
@@ -147,6 +153,7 @@ export interface UserState {
   weekendFreezeUsedWeek: string | null;
   completedQuestions: Record<string, CompletedQuestionRecord>;
   bookmarkedQuestions: string[];
+  questionCode: Record<string, SavedQuestionCode>;
   dayReviews: Record<string, DayReviewRecord>;
   completedProjects: Record<string, CompletedProjectRecord>;
   reviewBonusCount: number;

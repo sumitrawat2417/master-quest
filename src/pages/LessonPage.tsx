@@ -35,12 +35,14 @@ export function LessonPage() {
   const totalXp = useQuestStore((s) => s.totalXp);
   const completedQuestions = useQuestStore((s) => s.completedQuestions);
   const bookmarkedQuestions = useQuestStore((s) => s.bookmarkedQuestions);
+  const questionCode = useQuestStore((s) => s.questionCode);
   const dayReviews = useQuestStore((s) => s.dayReviews);
   const settings = useQuestStore((s) => s.settings);
   const updateSettings = useQuestStore((s) => s.updateSettings);
   const markConceptRead = useQuestStore((s) => s.markConceptRead);
   const completeQuestion = useQuestStore((s) => s.completeQuestion);
   const toggleBookmark = useQuestStore((s) => s.toggleBookmark);
+  const saveQuestionCode = useQuestStore((s) => s.saveQuestionCode);
   const setDayReflection = useQuestStore((s) => s.setDayReflection);
 
   useEffect(() => {
@@ -293,9 +295,11 @@ export function LessonPage() {
               key={question.id}
               question={question}
               record={completedQuestions[question.id]}
+              savedCode={questionCode[question.id]}
               isBookmarked={bookmarkedQuestions.includes(question.id)}
               onComplete={handleCompleteQuestion}
               onToggleBookmark={toggleBookmark}
+              onSaveCode={saveQuestionCode}
             />
           ))}
 

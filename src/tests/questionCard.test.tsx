@@ -73,4 +73,41 @@ describe('QuestionCard 4-state Self-Check Machine', () => {
     expect(screen.getByText(/Python Solution/i)).toBeInTheDocument();
     expect(screen.getByText(/Why It Works/i)).toBeInTheDocument();
   });
+
+  it('opens My Code scratchpad, saves typed code, supports Tab indent, and compares alongside solution', () => {
+    const q1 = getDayByNumber(1)!.questions[0];
+    const onSaveCode = vi.fn();
+
+    render(
+      <QuestionCard
+        question={q1}
+        isBookmarked={false}
+        onComplete={vi.fn()}
+        onToggleBookmark={vi.fn()}
+        onSaveCode={onSaveCode}
+      />
+    );
+
+    fireEvent.click(
+      screen.getByRole('button', { name: /Toggle my code editor for Q1/i })
+    );
+
+    const editor = screen.getByRole('textbox', {
+      name: /Code editor for Q1/i,
+    }) as HTMLTextAreaElement;
+
+    fireEvent.change(editor, { target: { value: 'print("Hi")' } });
+    expect(onSaveCode).toHaveBeenCalledWith('Q1', 'print("Hi")', 'python');
+
+    // Tab inserts 4 spaces
+    editor.selectionStart = 0;
+    editor.selectionEnd = 0;
+    fireEvent.keyDown(editor, { key: 'Tab' });
+    expect(editor.value).toBe('    print("Hi")');
+
+    // Solving displays both Your Written Code and Reference Solution
+    fireEvent.click(screen.getByRole('button', { name: /I Solved It!/i }));
+    expect(screen.getByText(/Your Written Code/i)).toBeInTheDocument();
+    expect(screen.getByText(/Reference Solution/i)).toBeInTheDocument();
+  });
 });
